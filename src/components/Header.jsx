@@ -71,7 +71,7 @@ const Header = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onFocus={() => setShowSuggestions(true)}
-            onBlur={() => setTimeout(() => setShowSuggestions(false), 5000)}
+            onBlur={() => setShowSuggestions(false)}
           />
           <button className="px-4 py-1 border border-gray-300 rounded-r-full bg-gray-100">
             🔍
@@ -82,9 +82,12 @@ const Header = () => {
           <ul className="absolute top-full left-0 w-full bg-white shadow-lg rounded-lg mt-1 z-50">
             {suggestions.map((item) => (
               <li
-                onClick={() => navigate("/search/" + item)}
                 key={item}
-                className="px-4 py-2 hover:bg-gray-100 cursor-pointer flex items-center gap-2"
+                onMouseDown={() => {
+                  setSearchQuery(item);
+                  setShowSuggestions(false);
+                  navigate("/search/" + encodeURIComponent(item));
+                }}
               >
                 🔍 {item}
               </li>

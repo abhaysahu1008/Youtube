@@ -6,6 +6,7 @@ import MainContainer from "./components/MainContainer";
 import WatchPage from "./components/WatchPage";
 import appStore from "./utils/store";
 import Demo from "./components/Demo";
+import SearchPage from "./components/SearchPage";
 
 const Layout = () => (
   <>
@@ -30,6 +31,10 @@ const appRouter = createBrowserRouter([
       {
         path: "/demo",
         element: <Demo />,
+      },
+      {
+        path: "/search/:query",
+        element: <SearchPage />,
       },
     ],
   },
